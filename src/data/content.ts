@@ -1,0 +1,214 @@
+/**
+ * Marketing content for the homepage sections.
+ * Replace the sample copy with your own — the UI adapts to however many items you add.
+ */
+
+export type IconName =
+  | "layout"
+  | "cart"
+  | "app"
+  | "gauge"
+  | "search"
+  | "wrench"
+  | "compass"
+  | "pen"
+  | "code"
+  | "rocket";
+
+export const stats = [
+  { value: 40, suffix: "+", label: "Projects delivered" },
+  { value: 98, suffix: "%", label: "Client satisfaction" },
+  { value: 100, suffix: "", label: "Avg. Lighthouse score" },
+  { value: 24, suffix: "h", label: "Response time" },
+];
+
+export const services: {
+  icon: IconName;
+  title: string;
+  description: string;
+  points: string[];
+}[] = [
+  {
+    icon: "layout",
+    title: "Business Websites",
+    description:
+      "Custom, conversion-focused sites that make your brand look as good as the work you do.",
+    points: ["Custom design", "CMS so you can edit content", "Mobile-first"],
+  },
+  {
+    icon: "cart",
+    title: "E-commerce",
+    description:
+      "Online stores with secure checkout, inventory and payments that sell around the clock.",
+    points: ["Stripe / PayPal", "Product management", "Order emails"],
+  },
+  {
+    icon: "app",
+    title: "Web Applications",
+    description:
+      "Dashboards, portals and SaaS products with authentication, databases and APIs.",
+    points: ["Auth & roles", "REST / GraphQL APIs", "Realtime features"],
+  },
+  {
+    icon: "gauge",
+    title: "Performance & Core Web Vitals",
+    description:
+      "Slow sites lose customers. I audit and optimise until pages load in under a second.",
+    points: ["Lighthouse 95+", "Image & font optimisation", "Edge caching"],
+  },
+  {
+    icon: "search",
+    title: "SEO Foundations",
+    description:
+      "Technical SEO baked in from day one so Google can find, understand and rank you.",
+    points: ["Structured data", "Sitemaps & metadata", "Open Graph images"],
+  },
+  {
+    icon: "wrench",
+    title: "Care & Maintenance",
+    description:
+      "Ongoing updates, backups, monitoring and improvements so your site never falls behind.",
+    points: ["Monthly updates", "Uptime monitoring", "Priority support"],
+  },
+];
+
+export const process: { icon: IconName; title: string; description: string; duration: string }[] = [
+  {
+    icon: "compass",
+    title: "Discover",
+    description:
+      "A free call to understand your business, goals and audience. You get a clear proposal and fixed quote.",
+    duration: "Day 1–3",
+  },
+  {
+    icon: "pen",
+    title: "Design",
+    description:
+      "Wireframes and high-fidelity designs you can click through. We iterate until it feels right.",
+    duration: "Week 1–2",
+  },
+  {
+    icon: "code",
+    title: "Build",
+    description:
+      "Clean, tested, production-grade code with a live preview link updated as I work.",
+    duration: "Week 2–5",
+  },
+  {
+    icon: "rocket",
+    title: "Launch & Grow",
+    description:
+      "Deployment, analytics, SEO checks and a handover session. Then ongoing support if you need it.",
+    duration: "Launch day +",
+  },
+];
+
+export const techStack = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Tailwind CSS",
+  "PostgreSQL",
+  "Prisma",
+  "MongoDB",
+  "Stripe",
+  "Vercel",
+  "AWS",
+  "Docker",
+  "Figma",
+  "Framer Motion",
+  "Sanity CMS",
+  "Supabase",
+];
+
+export const testimonials = [
+  {
+    quote:
+      "Our new site loads instantly and enquiries doubled in the first month. Communication was excellent the whole way through.",
+    name: "Sample Client",
+    role: "Founder, Local Café",
+  },
+  {
+    quote:
+      "He understood exactly what we needed and delivered ahead of schedule. The admin dashboard saves our team hours every week.",
+    name: "Sample Client",
+    role: "Operations Lead, Logistics Startup",
+  },
+  {
+    quote:
+      "Professional, fast and genuinely cares about results. Our online store finally looks like a premium brand.",
+    name: "Sample Client",
+    role: "Owner, Fashion Boutique",
+  },
+];
+
+export const pricing = [
+  {
+    name: "Starter",
+    price: "From $499",
+    description: "A polished one-page site or landing page to get you online fast.",
+    features: [
+      "Single-page responsive site",
+      "Contact form",
+      "Basic SEO setup",
+      "1 round of revisions",
+      "Delivered in ~1 week",
+    ],
+    featured: false,
+  },
+  {
+    name: "Business",
+    price: "From $1,499",
+    description: "A complete multi-page website built to win customers.",
+    features: [
+      "Up to 8 custom pages",
+      "CMS for easy editing",
+      "Advanced SEO & analytics",
+      "Animations & interactions",
+      "3 rounds of revisions",
+      "30 days free support",
+    ],
+    featured: true,
+  },
+  {
+    name: "Custom",
+    price: "Let's talk",
+    description: "E-commerce, web apps and anything that needs custom logic.",
+    features: [
+      "Custom features & integrations",
+      "Auth, payments, dashboards",
+      "Scalable cloud architecture",
+      "Dedicated project timeline",
+      "Ongoing maintenance plans",
+    ],
+    featured: false,
+  },
+];
+
+export const faqs = [
+  {
+    q: "How long does a website take?",
+    a: "A landing page usually takes about a week. A full business website is typically 3–5 weeks, and web applications depend on scope — you'll get a clear timeline in the proposal.",
+  },
+  {
+    q: "Do I own the website and code?",
+    a: "Yes. Once the project is paid in full, you own everything — code, design and content. I'll hand over all repositories and accounts.",
+  },
+  {
+    q: "Can I update the content myself?",
+    a: "Absolutely. Most projects include a simple CMS so you can edit text, images and blog posts without touching code.",
+  },
+  {
+    q: "What do you need from me to get started?",
+    a: "A short call about your goals, any branding you already have (logo, colours), and your content. If you don't have content yet, I can help plan it.",
+  },
+  {
+    q: "How does payment work?",
+    a: "Typically 50% upfront to book your slot and 50% on launch. Larger projects can be split into milestones.",
+  },
+  {
+    q: "Do you offer support after launch?",
+    a: "Yes — every project includes free post-launch support, and optional monthly care plans cover updates, backups, monitoring and small changes.",
+  },
+];
