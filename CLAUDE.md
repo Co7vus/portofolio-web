@@ -73,8 +73,11 @@ All personal info and copy are kept in three files:
 | `src/data/content.ts`    | Stats, the "Hello," text (`about`), `traits`, services, `standards`, process steps, tech stack, `perks` ("Good to know."), FAQs, the footer letter (`signOff`), plus testimonials & pricing data for the currently hidden sections |
 | `src/data/projects.ts`   | Showcase projects. Each one automatically gets a card (with a **live preview** when `liveUrl` is set), its own page at `/work/<slug>` and a sitemap entry |
 
-> ⚠️ **Before going live:** the hero stats (`stats` in `content.ts`) are still **sample numbers**,
-> and the email in `site.ts` is a placeholder. Replace them with real values.
+> ⚠️ **Before going live:** the email in `site.ts` is a placeholder. Replace it with a real one.
+
+**Hero stats strip:** `stats` in `content.ts` is empty, so the strip is hidden. Add up to four
+**real** numbers (e.g. `{ value: 12, suffix: "+", label: "Sites launched" }`) and it reappears
+at the bottom of the hero automatically.
 
 **Highlighting words:** in `about` (and anything rendered with `RichText`) wrap a phrase in
 `==double equals==` to give it the lavender hand-drawn underline.
@@ -236,7 +239,7 @@ portofolio-web/
 
 Bands alternate like the pages of a printed portfolio:
 
-1. **Hero** (ink): ruled CV strip (Portfolio 2026 | Web Developer | availability), handwritten "Hi, I'm Disandu!", serif headline "I build *websites / web apps / online stores / landing pages* that grow your business." with the rotating word circled, CTAs, and a ruled stats strip
+1. **Hero** (ink): ruled CV strip (Portfolio 2026 | Web Developer | availability), handwritten "Hi, I'm Disandu!", serif headline "I build *websites / web apps / online stores / landing pages* that grow your business." with the rotating word circled, CTAs, and an optional ruled stats strip (hidden while `stats` is empty)
 2. **Hello,** (paper, `#about`): arch portrait (photo or line-drawn laptop) with orbits, sparkles and handwritten traits, plus the intro text with underlined phrases
 3. **Services** (paper): editorial numbered list (01–06)
 4. **Toolkit** (paper): tech names in a scribbled box, and "every site I build comes with:" checklist
@@ -266,6 +269,9 @@ Bands alternate like the pages of a printed portfolio:
 ---
 
 ## Changelog
+
+### v0.3.2 (2026-12-02): Removed sample stats
+- The made-up hero stats ("40+ projects", "98% satisfaction"…) were removed: `stats` in `content.ts` is now an empty, typed list, and the hero renders the stats strip only when it has entries.
 
 ### v0.3.1 (2026-12-02): CV Buddy showcase
 - Added **CV Buddy** (https://cvbuddy.up.railway.app/), an AI job-application web app, as the **first** project (it shows the widest range of skills, so visitors see it first). Its case study is at `/work/cv-buddy`. The filmstrip now has 3 live panels plus "4. Yours?". Order on the page = order in `projects.ts`.
@@ -321,7 +327,7 @@ Bands alternate like the pages of a printed portfolio:
 ---
 
 ## Roadmap / ideas
-- [ ] Replace placeholder projects, testimonials, stats and email with real ones
+- [ ] Replace the placeholder email (and testimonials, if that section comes back) with real ones; optionally add real hero stats
 - [ ] Add real project screenshots in `public/projects/`
 - [ ] Blog / articles with MDX for SEO content marketing
 - [ ] Analytics (Vercel Analytics or Plausible)

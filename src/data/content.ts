@@ -21,12 +21,13 @@ export type IconName =
   | "heart"
   | "accessibility";
 
-export const stats = [
-  { value: 40, suffix: "+", label: "Projects delivered" },
-  { value: 98, suffix: "%", label: "Client satisfaction" },
-  { value: 100, suffix: "", label: "Avg. Lighthouse score" },
-  { value: 24, suffix: "h", label: "Response time" },
-];
+/**
+ * Optional stats strip at the bottom of the hero. It is hidden while this list
+ * is empty. Only add real, verifiable numbers, e.g.
+ *   { value: 12, suffix: "+", label: "Sites launched" }
+ * Use up to 4 items.
+ */
+export const stats: { value: number; suffix: string; label: string }[] = [];
 
 /**
  * The "Hello," section. Wrap a phrase in ==double equals== to underline it

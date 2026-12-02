@@ -78,22 +78,24 @@ export function Hero() {
         <Sparkle className="absolute right-[9%] bottom-40 hidden size-7 animate-twinkle [animation-delay:-2s] sm:block" delay={1.2} />
       </div>
 
-      {/* Stats, as a ruled strip */}
-      <dl className="border-t border-border">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4">
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`flex flex-col-reverse items-center px-3 py-7 text-center ${i % 2 ? "border-l" : ""} ${i > 0 ? "sm:border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} border-border`}
-            >
-              <dt className="mt-1 text-xs text-muted sm:text-sm">{s.label}</dt>
-              <dd className="display text-4xl sm:text-5xl">
-                <Counter value={s.value} suffix={s.suffix} />
-              </dd>
-            </div>
-          ))}
-        </div>
-      </dl>
+      {/* Stats, as a ruled strip (only shown when `stats` has entries) */}
+      {stats.length > 0 && (
+        <dl className="border-t border-border">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex flex-col-reverse items-center px-3 py-7 text-center ${i % 2 ? "border-l" : ""} ${i > 0 ? "sm:border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} border-border`}
+              >
+                <dt className="mt-1 text-xs text-muted sm:text-sm">{s.label}</dt>
+                <dd className="display text-4xl sm:text-5xl">
+                  <Counter value={s.value} suffix={s.suffix} />
+                </dd>
+              </div>
+            ))}
+          </div>
+        </dl>
+      )}
     </section>
   );
 }
