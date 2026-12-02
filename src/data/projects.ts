@@ -5,11 +5,13 @@
  *  - a sitemap entry
  *
  * `highlights` are short factual facts shown as big numbers/labels.
- * `gradient` is the fallback cover when there is no `liveUrl` or `image`.
+ * `gradient` is kept for older layouts and is no longer used by the current design.
  */
 export type Project = {
   slug: string;
   title: string;
+  /** Short name for the numbered filmstrip, e.g. "Sipyana". Defaults to `title`. */
+  short?: string;
   client: string;
   category: string;
   year: string;
@@ -26,8 +28,43 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "cv-buddy",
+    title: "CV Buddy",
+    short: "CV Buddy",
+    client: "AI web app · SaaS product",
+    category: "AI Web Application",
+    year: "2026",
+    summary:
+      "An AI job-application assistant. Paste a job ad and it rewrites your CV around it, scores it the way applicant tracking systems do and drafts the cover letter, in your own template.",
+    challenge:
+      "Tailoring a CV for every application is slow, and most AI tools make it worse: they pad CVs with skills and numbers that aren't true, and they throw away the layout people spent hours on.",
+    solution:
+      "A full web app built around one master CV. Users upload a PDF or Word file, paste a job ad (or import it from a link), and get a tailored CV in about a minute. Every rewritten bullet sits next to the original, nothing is invented, and the user's own fonts, columns and colours are kept. An ATS score, cover-letter drafts, version history and an application tracker turn it into one workspace from \"I'll apply\" to \"I got the interview\".",
+    highlights: [
+      { value: "~1 min", label: "To tailor a CV" },
+      { value: "ATS", label: "Keyword score & insights" },
+      { value: "3", label: "Export formats" },
+    ],
+    stack: ["Next.js", "React", "AI language model", "Railway"],
+    features: [
+      "CV tailored to any job ad",
+      "ATS keyword score & insights",
+      "Cover-letter drafts",
+      "Keeps your own template",
+      "Side-by-side changes, never invents",
+      "Version history",
+      "Application tracker",
+      "PDF / Word / HTML export",
+      "Live demo without sign-up",
+      "Export or delete all your data",
+    ],
+    gradient: "from-slate-900 via-violet-700 to-sky-400",
+    liveUrl: "https://cvbuddy.up.railway.app/",
+  },
+  {
     slug: "sipyana-education",
     title: "Sipyana Education Center",
+    short: "Sipyana",
     client: "Tuition centre · Sri Lanka",
     category: "Education Website",
     year: "2026",
@@ -57,6 +94,7 @@ export const projects: Project[] = [
   {
     slug: "quad-s-education",
     title: "Quad-S Education",
+    short: "Quad-S",
     client: "Tuition & exam prep · Colombo 04",
     category: "Education Website",
     year: "2026",

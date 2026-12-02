@@ -10,6 +10,11 @@ and an FAQ.
 The site itself is part of the pitch: it is fast (statically pre-rendered), accessible,
 SEO-optimised, animated without hurting performance, and works in light and dark mode.
 
+**Look and feel (v0.3.0):** an editorial "portfolio / CV" design inspired by a Dribbble
+UX/UI designer CV. Charcoal and warm off-white bands alternate down the page, headings use a
+high-contrast serif, and a lavender **hand-drawn layer** (handwritten notes, circled words,
+scribbled underlines, sparkles, orbits, arrows) gives it a personal, authentic feel.
+
 ### Original brief (from the owner)
 
 > I want a portfolio website where my clients who want websites can view and get an
@@ -64,19 +69,28 @@ All personal info and copy are kept in three files:
 
 | File                     | Edit this to change…                                                    |
 | ------------------------ | ----------------------------------------------------------------------- |
-| `src/config/site.ts`     | Name, brand (`disandu.dev`, keep lower-case), role, tagline, **email**, location, social links, nav menu |
-| `src/data/content.ts`    | Stats, services, process steps, tech stack, FAQs (plus testimonials & pricing data for the currently hidden sections) |
+| `src/config/site.ts`     | Name, brand (`disandu.dev`, keep lower-case), role, tagline, **email**, location, social links, nav menu, optional **`photo`** |
+| `src/data/content.ts`    | Stats, the "Hello," text (`about`), `traits`, services, `standards`, process steps, tech stack, `perks` ("Good to know."), FAQs, the footer letter (`signOff`), plus testimonials & pricing data for the currently hidden sections |
 | `src/data/projects.ts`   | Showcase projects. Each one automatically gets a card (with a **live preview** when `liveUrl` is set), its own page at `/work/<slug>` and a sitemap entry |
 
 > ⚠️ **Before going live:** the hero stats (`stats` in `content.ts`) are still **sample numbers**,
 > and the email in `site.ts` is a placeholder. Replace them with real values.
 
+**Highlighting words:** in `about` (and anything rendered with `RichText`) wrap a phrase in
+`==double equals==` to give it the lavender hand-drawn underline.
+
+**Adding your photo:** put it in `public/` (e.g. `public/me.jpg`) and set `photo: "/me.jpg"` in
+`site.ts`. It appears in black and white inside the arch in the "Hello," section. Without a
+photo, a line-drawn laptop is shown instead.
+
 **Adding a showcase:** add an entry to `projects.ts` with a `liveUrl`. The card then shows the
-real site live in a browser frame. The iframe renders the site at 1280px wide and scales it
-down; it is lazy-loaded and you can't click inside it. This only works if the target site
+real site live: at phone width (390px, black and white until hovered) in the numbered filmstrip,
+and at desktop width (1280px) in a browser frame in its own project band and on the case-study
+page, where it is also shown in a phone frame. The iframes are scaled down, lazy-loaded and
+you can't click inside them. Set `short` (e.g. "Sipyana") for the filmstrip label. This only works if the target site
 allows being embedded, meaning it sends no `X-Frame-Options` header or `frame-ancestors`
 CSP rule. Vercel sites allow embedding by default. Cover priority: `liveUrl` → `image`
-(a file in `public/projects/`) → generated gradient mockup.
+(a file in `public/projects/`) → simple wireframe placeholder.
 
 ### Hidden sections (kept for later)
 
@@ -97,7 +111,8 @@ the contact Server Action in `src/app/actions/contact.ts`. To bring one back, im
 | Framework     | **Next.js 15 (App Router)** + React 19   | Server Components, static generation, server actions |
 | Language      | **TypeScript** (strict)                  | Type safety for content and components          |
 | Styling       | **Tailwind CSS v4**                      | CSS-first design tokens, no runtime cost        |
-| Animation     | **Framer Motion**                        | Scroll reveals, counters, rotating headline; respects `prefers-reduced-motion` |
+| Animation     | **Framer Motion**                        | Scroll reveals, counters, rotating headline, self-drawing doodles; respects `prefers-reduced-motion` |
+| Fonts         | `next/font/google`: **DM Serif Display** (headings), **Poppins** (body), **Gaegu** (handwriting) | Self-hosted at build time, no layout shift |
 | Theming       | **next-themes**                          | Dark/light/system with no flash                 |
 | Validation    | **Zod**                                  | One schema shared by the form and the server    |
 | Email         | **Resend** (optional, lazily imported)   | Transactional email for contact enquiries       |
@@ -108,7 +123,8 @@ the contact Server Action in `src/app/actions/contact.ts`. To bring one back, im
 - Every page is **pre-rendered at build time** (`/` is static, `/work/[slug]` is SSG through
   `generateStaticParams`, `dynamicParams = false` so unknown slugs return 404).
 - Server Components by default. Only interactive pieces are Client Components (`"use client"`):
-  Navbar, ThemeToggle, Hero, Contact form, SpotlightCard and the animation primitives.
+  Navbar, ThemeToggle, RotatingWord, LivePreview, the doodles, the Contact form, SpotlightCard and
+  the animation primitives. Sections themselves (Hero, About, Work…) are Server Components.
 - The contact form uses a **Server Action** (`src/app/actions/contact.ts`) with `useActionState`.
   There is no separate API route, and the form still submits without client JS.
 
@@ -141,10 +157,24 @@ and reduced-motion support in both CSS and Framer Motion.
 
 **Design system**
 
-Colour tokens are defined as CSS variables in `globals.css` (`--background`, `--foreground`,
-`--muted`, `--card`, `--border`, `--accent`, `--accent-2`, `--ring`) with a `.dark` override.
-They are exposed to Tailwind via `@theme inline`, so you use them as `bg-card`, `text-muted`,
-`from-accent` and so on. To change the brand colour, edit `--accent` and `--accent-2`.
+- **Two surfaces ("bands").** The raw palette is on `:root` / `.dark` in `globals.css`
+  (`--paper`, `--ink`, `--on-paper`, `--doodle-paper`…). A section opts into a surface with the
+  class `band-paper` (off-white) or `band-ink` (charcoal). The band class re-defines the semantic
+  tokens `--background`, `--foreground`, `--muted`, `--border`, `--card` and `--doodle`, so
+  components just use `bg-background`, `text-foreground`, `text-muted`, `border-border`,
+  `text-doodle` and automatically adapt to whichever band they are in, in light and dark mode.
+  `<Section tone="ink" | "paper" rule>` wraps this.
+- **Type.** `.display` = DM Serif Display headings, `font-sans` = Poppins body, `.hand` =
+  Gaegu handwritten notes in the doodle colour. `.marked` = hand-drawn style underline.
+- **Doodles** (`src/components/ui/doodles.tsx`): `Circled`, `Boxed`, `Squiggle`, `Sparkle`,
+  `Orbit`, `Arrow`, `Swoop`, `Brace`, `Smiley`, `Heart`, `Laptop` and `Note`. They are
+  decorative SVGs (`aria-hidden`) that draw themselves on scroll. Stretched ones (circles, boxes,
+  braces) use a clip-path wipe *inside* the SVG, because a CSS `clip-path` on the observed element
+  makes Chrome's IntersectionObserver think it is out of view.
+- **Buttons:** `btnPrimary` / `btnGhost` in `src/lib/styles.ts`.
+- **Colour contrast:** lavender is `#5b5fd6` on paper (4.56:1) and `#a5a8ff` on ink (6.15:1),
+  and passes WCAG AA in both themes. To change the accent, edit the `--doodle-*` variables.
+- The default theme is **light** (the toggle still switches to dark).
 
 ---
 
@@ -176,13 +206,16 @@ portofolio-web/
     │       └── page.tsx       ← case-study page (SSG)
     ├── components/
     │   ├── layout/            ← Navbar, Footer, ThemeProvider, ThemeToggle
-    │   ├── sections/          ← Hero, TechStack, Services, Work, Process, FAQ
+    │   ├── sections/          ← Hero (+ RotatingWord), About, Services, TechStack ("Toolkit"),
+    │   │                         Work (filmstrip + project bands), Process, Perks ("Good to know."), FAQ
     │   │                         (+ Testimonials, Pricing, Contact: hidden, kept for later)
     │   └── ui/                ← reusable building blocks
     │       ├── primitives.tsx ← Reveal, Counter, ScrollProgressBar, Icon map
-    │       ├── Section.tsx    ← Section wrapper + SectionHeading
-    │       ├── SpotlightCard.tsx ← cursor-following glow card
-    │       ├── ProjectCover.tsx  ← live preview / screenshot / mockup cover
+    │       ├── Section.tsx    ← Section band (paper/ink), SectionHeading, RuledStrip
+    │       ├── doodles.tsx    ← hand-drawn SVG layer (Circled, Sparkle, Orbit, Arrow, Note…)
+    │       ├── RichText.tsx   ← renders ==highlighted== phrases from the data files
+    │       ├── SpotlightCard.tsx ← cursor-following glow card (used by hidden sections)
+    │       ├── ProjectCover.tsx  ← browser frame + PhoneFrame (live preview / screenshot)
     │       ├── LivePreview.tsx   ← scaled, lazy iframe of a live site
     │       ├── ScrollProgress.tsx
     │       └── BrandIcons.tsx ← GitHub / LinkedIn / X SVGs
@@ -193,6 +226,7 @@ portofolio-web/
     │   └── projects.ts        ← ★ case studies (edit me)
     └── lib/
         ├── utils.ts           ← cn() class-name helper
+        ├── styles.ts          ← shared button class strings
         └── validations.ts     ← Zod contact schema (shared client/server)
 ```
 
@@ -200,14 +234,20 @@ portofolio-web/
 
 ## Homepage sections (in order)
 
-1. **Hero**: availability badge, rotating headline "I build *websites / web apps / online stores / landing pages* that grow your business.", CTAs (See my work, What I offer), animated stat counters
-2. **Tech stack marquee**: infinite scrolling list of technologies (pauses on hover)
-3. **Services**: 6 service cards with a cursor-spotlight hover effect
-4. **Work**: live showcases of real sites, with "Visit live site" and "Case study" buttons
+Bands alternate like the pages of a printed portfolio:
+
+1. **Hero** (ink): ruled CV strip (Portfolio 2026 | Web Developer | availability), handwritten "Hi, I'm Disandu!", serif headline "I build *websites / web apps / online stores / landing pages* that grow your business." with the rotating word circled, CTAs, and a ruled stats strip
+2. **Hello,** (paper, `#about`): arch portrait (photo or line-drawn laptop) with orbits, sparkles and handwritten traits, plus the intro text with underlined phrases
+3. **Services** (paper): editorial numbered list (01–06)
+4. **Toolkit** (paper): tech names in a scribbled box, and "every site I build comes with:" checklist
+5. **Projects.** (ink, `#work`): numbered filmstrip with live phone-width previews, a brace labelled "live right now" and a "Yours?" panel. Then **one band per project** (alternating paper/ink and sides) with the live desktop preview, circled highlights, "the brief" in a scribbled box, and "Visit live site" / "Read the case study"
+   - CV Buddy (AI web app / SaaS): https://cvbuddy.up.railway.app/
    - Sipyana Education Center: https://sipyana-education.vercel.app/
    - Quad-S Education: https://quad-s.vercel.app/
-5. **Process**: 4-step timeline (Discover → Design → Build → Launch)
-6. **FAQ**: accessible accordion, also output as FAQ structured data
+6. **How it works.** (paper): 4 steps with circled numbers and arrows
+7. **Good to know.** (ink): line icons with handwritten notes (fast, phones first, Google-ready, you talk to me, you own it, support)
+8. **Questions?** (paper): sticky heading and accessible accordion, also output as FAQ structured data
+9. **Footer** (paper): ruled strip, "Thank you", email and socials, and a handwritten letter signed "Disandu"
 
 ---
 
@@ -226,6 +266,23 @@ portofolio-web/
 ---
 
 ## Changelog
+
+### v0.3.1 (2026-12-02): CV Buddy showcase
+- Added **CV Buddy** (https://cvbuddy.up.railway.app/), an AI job-application web app, as the **first** project (it shows the widest range of skills, so visitors see it first). Its case study is at `/work/cv-buddy`. The filmstrip now has 3 live panels plus "4. Yours?". Order on the page = order in `projects.ts`.
+- The copy is based on the live site's own content. The stack lists only what can be confirmed from outside (Next.js, React, AI language model, Railway hosting); fill in the rest in `projects.ts`.
+- The site sends no `X-Frame-Options` / `frame-ancestors`, so the live previews work. Verified: build passes, `/work/cv-buddy` returns 200 and is in the sitemap, and the previews load in the filmstrip, the project band and the phone frame.
+
+### v0.3.0 (2026-12-02): Full UI/UX redesign: editorial "portfolio CV" look
+- **New visual language**, inspired by a Dribbble UX/UI designer CV: alternating charcoal / off-white bands, DM Serif Display headings, Poppins body text, Gaegu handwriting, and a lavender hand-drawn layer that draws itself on scroll. A subtle paper grain was added. The old gradient/glow look is gone.
+- **Design tokens reworked:** `band-paper` / `band-ink` surfaces re-define the semantic tokens, so components adapt to the band they are in. New `--doodle` colour. Old `--accent` tokens still resolve (to lavender), so hidden sections keep compiling.
+- **New sections:** "Hello," about section (`About.tsx`) and "Good to know." (`Perks.tsx`). The tech marquee became "Toolkit"; Services became a numbered editorial list; Work became a numbered filmstrip plus one full band per project; Process uses circled numbers and arrows; FAQ uses a sticky heading.
+- **Footer** is now a "Thank you" sign-off with a handwritten letter (`signOff` in `content.ts`).
+- **Navbar** is a floating paper pill with the brand as serif "disandu" + handwritten ".dev". "About" was added to the nav. The mobile menu has numbered serif links.
+- **Case-study pages** were redesigned: ink header with a ruled strip, preview overlapping into the paper body, circled highlights, challenge/solution with squiggles, features next to a live **phone preview**, and a "next project" band.
+- `LivePreview` takes a `viewportWidth` (390 = phone). `ProjectCover` is now a neutral browser frame with a lavender offset shadow, and there is a new `PhoneFrame`.
+- New data: `about`, `traits`, `standards`, `perks`, `signOff` (`content.ts`), `photo` (`site.ts`), `short` (`projects.ts`). `RichText` supports `==highlight==`.
+- 404, favicon and Open Graph image were restyled to match. The default theme is now light.
+- Verified: typecheck, lint and build pass; `/`, both case studies, sitemap, icon and OG image return 200, and unknown slugs return 404. Checked visually in a real headless Chromium at 1440px and 390px in light and dark mode: live previews load in the filmstrip, project bands and phone frame, and every doodle draws.
 
 ### v0.2.2 (2026-11-15): Brand name
 - The brand is now **disandu.dev**, always lower-case (`siteConfig.brand`). It appears in the navbar logo, page titles, social share image, footer and structured data.

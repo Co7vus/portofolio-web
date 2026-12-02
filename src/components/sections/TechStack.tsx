@@ -1,26 +1,59 @@
-import { techStack } from "@/data/content";
+import { standards, techStack } from "@/data/content";
+import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/primitives";
+import { Arrow, Boxed, Note, Sparkle } from "@/components/ui/doodles";
 
-/** Infinite, pause-on-hover marquee of technologies. */
+/** "Toolkit": the technologies I use, and what every site comes with. */
 export function TechStack() {
-  const items = [...techStack, ...techStack];
   return (
-    <section aria-label="Technologies I use" className="border-y border-border py-10">
-      <p className="mb-6 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted">
-        Built with modern, battle-tested technology
-      </p>
-      <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <ul className="flex w-max animate-marquee gap-3 group-hover:[animation-play-state:paused]">
-          {items.map((t, i) => (
-            <li
-              key={`${t}-${i}`}
-              aria-hidden={i >= techStack.length}
-              className="rounded-full border border-border bg-card px-5 py-2 text-sm whitespace-nowrap"
-            >
-              {t}
+    <Section id="toolkit" rule className="grid gap-16 md:grid-cols-2 md:gap-12">
+      <div>
+        <Reveal>
+          <h2 className="display text-6xl sm:text-8xl">Toolkit</h2>
+          <p className="mt-6 max-w-md text-pretty text-muted sm:text-lg">
+            Modern, battle-tested technology, picked for each project rather than forced onto it.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.1} className="relative mt-10">
+          <Boxed className="px-7 py-8 sm:px-10">
+            <ul className="flex flex-wrap gap-x-5 gap-y-3" aria-label="Technologies I use">
+              {techStack.map((t) => (
+                <li key={t} className="text-sm tracking-wide uppercase sm:text-base">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Boxed>
+          <div aria-hidden className="mt-2 flex items-start justify-end gap-2 pr-4">
+            <Arrow className="w-12 -scale-x-100" delay={0.6} />
+            <Note className="text-xl" rotate={-4}>
+              always learning
+              <br />
+              new tricks
+            </Note>
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal delay={0.15} className="md:pt-6">
+        <div className="relative">
+          <Note as="p" className="text-2xl sm:text-3xl" rotate={-2}>
+            every site I build comes with:
+          </Note>
+          <Sparkle className="absolute -top-6 right-6 size-7 animate-twinkle" />
+        </div>
+        <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">
+          {standards.map((s) => (
+            <li key={s} className="flex gap-3 border-b border-border py-3.5 text-[0.95rem]">
+              <span aria-hidden className="hand text-xl leading-none">
+                ✓
+              </span>
+              {s}
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
 }

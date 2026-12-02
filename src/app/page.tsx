@@ -1,4 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Perks } from "@/components/sections/Perks";
 import { TechStack } from "@/components/sections/TechStack";
 import { Services } from "@/components/sections/Services";
 import { Work } from "@/components/sections/Work";
@@ -35,11 +37,14 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* Bands alternate paper / ink, like the pages of a printed portfolio */}
       <Hero />
-      <TechStack />
+      <About />
       <Services />
+      <TechStack />
       <Work />
       <Process />
+      <Perks />
       <FAQ />
     </>
   );

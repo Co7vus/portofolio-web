@@ -13,13 +13,60 @@ export type IconName =
   | "compass"
   | "pen"
   | "code"
-  | "rocket";
+  | "rocket"
+  | "zap"
+  | "phone"
+  | "message"
+  | "key"
+  | "heart"
+  | "accessibility";
 
 export const stats = [
   { value: 40, suffix: "+", label: "Projects delivered" },
   { value: 98, suffix: "%", label: "Client satisfaction" },
   { value: 100, suffix: "", label: "Avg. Lighthouse score" },
   { value: 24, suffix: "h", label: "Response time" },
+];
+
+/**
+ * The "Hello," section. Wrap a phrase in ==double equals== to underline it
+ * with the hand-drawn lavender line.
+ */
+export const about = [
+  "I'm Disandu, a freelance full-stack web developer from Sri Lanka, working with clients all over the world. I design and build websites for ==small businesses, tutors, shops and startups== that want to look professional and be easy to find.",
+  "I care about the details your visitors never notice but always feel: ==pages that load instantly==, work on every phone and show up on Google. When you work with me you talk directly to the person building your site, ==no agency and no hand-offs.==",
+];
+
+/** Handwritten words floating around the portrait. */
+export const traits = ["reliable", "detail-obsessed", "fast replies", "honest", "curious", "calm under deadlines"];
+
+/** "Every site I build comes with…" list in the Toolkit section. */
+export const standards = [
+  "Mobile-first, responsive layouts",
+  "Fast loading & Core Web Vitals",
+  "SEO basics: metadata, sitemap",
+  "Accessible to keyboard & screen readers",
+  "Clean, readable, documented code",
+  "Contact forms that reach you",
+  "Analytics-ready",
+  "Free support after launch",
+];
+
+/** "Good to know." section: the things clients usually ask about. */
+export const perks: { icon: IconName; title: string; note: string }[] = [
+  { icon: "zap", title: "Fast by default", note: "pages load in about a second, even on mobile data" },
+  { icon: "phone", title: "Phones first", note: "most of your visitors are on a phone, so that's where I start" },
+  { icon: "search", title: "Ready for Google", note: "clean code, metadata & sitemaps so people find you" },
+  { icon: "message", title: "You talk to me", note: "no account manager. The person you message is the person building it" },
+  { icon: "key", title: "You own it", note: "code, domain & content are yours. No lock-in" },
+  { icon: "heart", title: "Here after launch", note: "questions after go-live? I'm still a message away" },
+];
+
+/** The handwritten letter in the footer. */
+export const signOff = [
+  "Thanks for scrolling all the way down here!",
+  "Every project I take on gets my full attention. You'll talk to me directly, from the first call to launch day and after it.",
+  "If you've got a website in mind, even just a rough idea, I'd love to hear about it.",
 ];
 
 export const services: {

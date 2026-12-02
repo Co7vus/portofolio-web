@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const VIEWPORT_W = 1280; // render the site at desktop width, then scale it down
+const DESKTOP_W = 1280; // render the site at desktop width, then scale it down
 
 /**
  * Live, non-interactive preview of a real website: an iframe rendered at
@@ -15,7 +15,16 @@ const VIEWPORT_W = 1280; // render the site at desktop width, then scale it down
  *   reach React). The shimmer sits *behind* the iframe and is covered as soon
  *   as the site paints.
  */
-export function LivePreview({ url, title }: { url: string; title: string }) {
+export function LivePreview({
+  url,
+  title,
+  viewportWidth = DESKTOP_W,
+}: {
+  url: string;
+  title: string;
+  /** Width the site is rendered at before scaling: 1280 = desktop, 390 = phone. */
+  viewportWidth?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -24,7 +33,7 @@ export function LivePreview({ url, title }: { url: string; title: string }) {
     const el = ref.current;
     if (!el) return;
 
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / VIEWPORT_W));
+    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / viewportWidth));
     ro.observe(el);
 
     const io = new IntersectionObserver(
@@ -42,7 +51,7 @@ export function LivePreview({ url, title }: { url: string; title: string }) {
       ro.disconnect();
       io.disconnect();
     };
-  }, []);
+  }, [viewportWidth]);
 
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden bg-card">
@@ -50,13 +59,13 @@ export function LivePreview({ url, title }: { url: string; title: string }) {
       {visible && scale > 0 && (
         <iframe
           src={url}
-          title={`Live preview of ${title}`}
+          title={`Live preview of ${title}${viewportWidth < 600 ? " on a phone" : ""}`}
           tabIndex={-1}
           aria-hidden
           sandbox="allow-scripts allow-same-origin"
           className="pointer-events-none relative origin-top-left border-0"
           style={{
-            width: VIEWPORT_W,
+            width: viewportWidth,
             height: `${100 / scale}%`,
             transform: `scale(${scale})`,
           }}

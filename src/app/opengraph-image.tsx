@@ -17,16 +17,19 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "linear-gradient(135deg, #07070b 0%, #1e1145 60%, #0e3a4a 100%)",
-          color: "white",
-          fontFamily: "sans-serif",
+          background: "#2f2f2f",
+          color: "#f3f0ea",
+          fontFamily: "serif",
         }}
       >
-        <div style={{ fontSize: 28, color: "#a78bfa", letterSpacing: 4, textTransform: "uppercase" }}>
+        <div style={{ fontSize: 30, color: "#a5a8ff", fontStyle: "italic" }}>
           {siteConfig.role}
         </div>
-        <div style={{ fontSize: 84, fontWeight: 700, marginTop: 20, lineHeight: 1.05 }}>{siteConfig.brand}</div>
-        <div style={{ fontSize: 34, marginTop: 28, color: "#c9c9d6", maxWidth: 950 }}>{siteConfig.tagline}</div>
+        <div style={{ fontSize: 120, marginTop: 16, lineHeight: 1 }}>{siteConfig.brand}</div>
+        <div style={{ width: 260, height: 4, marginTop: 28, background: "#a5a8ff", borderRadius: 4 }} />
+        <div style={{ fontSize: 34, marginTop: 32, color: "#b5b1aa", maxWidth: 950, fontFamily: "sans-serif" }}>
+          {siteConfig.tagline}
+        </div>
       </div>
     ),
     size,

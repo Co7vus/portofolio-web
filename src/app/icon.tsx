@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** Generated favicon: first letter of the brand (lower-case "d") on the brand gradient. */
+/** Generated favicon: lower-case "d" in cream on charcoal, with a lavender dot. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -15,14 +15,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: 16,
-          background: "linear-gradient(135deg, #7c3aed, #06b6d4)",
-          color: "white",
-          fontSize: 40,
+          borderRadius: 32,
+          background: "#2f2f2f",
+          color: "#f3f0ea",
+          fontSize: 44,
           fontWeight: 700,
+          fontFamily: "serif",
         }}
       >
         {siteConfig.brand.charAt(0)}
+        <span style={{ color: "#a5a8ff", marginLeft: 1 }}>.</span>
       </div>
     ),
     size,

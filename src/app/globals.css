@@ -3,26 +3,78 @@
 /* Class-based dark mode (toggled by next-themes on <html class="dark">) */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Design language: an editorial "portfolio / CV" look.
+ * Two surfaces alternate down the page:
+ *   - paper: warm off-white (light) / warm charcoal (dark)
+ *   - ink:   charcoal (light) / near-black (dark)
+ * A lavender "doodle" colour is used only for the hand-drawn layer
+ * (handwritten notes, circles, underlines, sparkles).
+ *
+ * Raw palette lives on :root / .dark. Sections opt into a surface with
+ * `.band-paper` or `.band-ink`, which (re)define the semantic tokens below,
+ * so every component simply uses bg-background, text-foreground, text-doodle…
+ */
 :root {
-  --background: #fafafa;
-  --foreground: #0a0a0f;
-  --muted: #5b5b6b;
-  --card: #ffffff;
-  --border: #e6e6ee;
-  --accent: #6d28d9;
-  --accent-2: #0891b2;
-  --ring: rgba(109, 40, 217, 0.35);
+  --paper: #f3f0ea;
+  --on-paper: #1c1b1a;
+  --paper-muted: #5d5a55;
+  --paper-line: #d6d0c5;
+  --paper-card: #faf8f4;
+  --doodle-paper: #5b5fd6;
+
+  --ink: #2f2f2f;
+  --on-ink: #f3f0ea;
+  --ink-muted: #b5b1aa;
+  --ink-line: #4d4d4d;
+  --ink-card: #383838;
+  --doodle-ink: #a5a8ff;
 }
 
 .dark {
-  --background: #07070b;
-  --foreground: #f2f2f7;
-  --muted: #9a9aad;
-  --card: #0f0f17;
-  --border: #1f1f2e;
-  --accent: #a78bfa;
-  --accent-2: #22d3ee;
-  --ring: rgba(167, 139, 250, 0.4);
+  --paper: #1f1e1c;
+  --on-paper: #ece8e1;
+  --paper-muted: #a19d96;
+  --paper-line: #353330;
+  --paper-card: #282725;
+  --doodle-paper: #9fa2ff;
+
+  --ink: #141414;
+  --on-ink: #ece8e1;
+  --ink-muted: #a8a49d;
+  --ink-line: #2e2e2e;
+  --ink-card: #1c1c1c;
+  --doodle-ink: #9fa2ff;
+}
+
+/* Surfaces. `body` is paper by default. */
+body,
+.band-paper {
+  --background: var(--paper);
+  --foreground: var(--on-paper);
+  --muted: var(--paper-muted);
+  --border: var(--paper-line);
+  --card: var(--paper-card);
+  --doodle: var(--doodle-paper);
+  --accent: var(--doodle-paper);
+  --accent-2: var(--doodle-paper);
+  --ring: color-mix(in srgb, var(--doodle-paper) 35%, transparent);
+}
+.band-ink {
+  --background: var(--ink);
+  --foreground: var(--on-ink);
+  --muted: var(--ink-muted);
+  --border: var(--ink-line);
+  --card: var(--ink-card);
+  --doodle: var(--doodle-ink);
+  --accent: var(--doodle-ink);
+  --accent-2: var(--doodle-ink);
+  --ring: color-mix(in srgb, var(--doodle-ink) 40%, transparent);
+}
+.band-paper,
+.band-ink {
+  background: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {
@@ -31,13 +83,19 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
+  --color-doodle: var(--doodle);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-display-face);
+  --font-hand: var(--font-hand-face);
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-float: float 8s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -47,37 +105,69 @@
     0%, 100% { transform: translate(0, 0) scale(1); }
     50% { transform: translate(30px, -30px) scale(1.08); }
   }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(0.78) rotate(12deg); opacity: 0.75; }
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 ::selection {
-  background: var(--accent);
-  color: white;
+  background: var(--doodle);
+  color: var(--background);
 }
 
+/* Big editorial serif headings */
+.display {
+  font-family: var(--font-display-face), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Handwritten annotations */
+.hand {
+  font-family: var(--font-hand-face), "Comic Sans MS", cursive;
+  color: var(--doodle);
+  line-height: 1.1;
+}
+
+/* Hand-drawn style underline for key phrases in body copy */
+.marked {
+  text-decoration-line: underline;
+  text-decoration-color: var(--doodle);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+}
+
+/* Kept for the hidden Pricing / Testimonials / Contact sections */
 .text-gradient {
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--doodle);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+/* Subtle paper grain so flat colour feels printed */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 @media (prefers-reduced-motion: reduce) {

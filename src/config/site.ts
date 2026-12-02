@@ -14,12 +14,19 @@ export const siteConfig = {
   email: "hello@example.com", // TODO: replace with your public business email
   location: "Sri Lanka · Working worldwide",
   availability: "Booking new projects",
+  /**
+   * Optional portrait for the "Hello," section, e.g. "/me.jpg" (put the file in
+   * /public). It is shown in black & white inside an arch. Leave empty to show a
+   * hand-drawn laptop instead.
+   */
+  photo: "" as string,
   socials: {
     github: "https://github.com/Co7vus",
     linkedin: "https://www.linkedin.com/",
     twitter: "https://x.com/",
   },
   nav: [
+    { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Work", href: "#work" },
     { label: "Process", href: "#process" },

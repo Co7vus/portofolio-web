@@ -3,7 +3,13 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
+  Accessibility,
   AppWindow,
+  Heart,
+  KeyRound,
+  MessageCircle,
+  Smartphone,
+  Zap,
   Code2,
   Compass,
   Gauge,
@@ -22,14 +28,18 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  as = "div",
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  /** Use "span" inside phrasing content such as headings. */
+  as?: "div" | "span" | "li";
 }) {
   const reduce = useReducedMotion();
+  const Tag = as === "span" ? motion.span : as === "li" ? motion.li : motion.div;
   return (
-    <motion.div
+    <Tag
       className={className}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -37,7 +47,7 @@ export function Reveal({
       transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 
@@ -74,7 +84,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-accent to-accent-2"
+      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-[var(--doodle-ink)]"
     />
   );
 }
@@ -90,9 +100,15 @@ const icons: Record<IconName, React.ComponentType<{ className?: string }>> = {
   pen: PenTool,
   code: Code2,
   rocket: Rocket,
+  zap: Zap,
+  phone: Smartphone,
+  message: MessageCircle,
+  key: KeyRound,
+  heart: Heart,
+  accessibility: Accessibility,
 };
 
-export function Icon({ name, className }: { name: IconName; className?: string }) {
-  const C = icons[name];
-  return <C className={cn("size-5", className)} />;
+export function Icon({ name, className, strokeWidth }: { name: IconName; className?: string; strokeWidth?: number }) {
+  const C = icons[name] as React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  return <C className={cn("size-5", className)} strokeWidth={strokeWidth} />;
 }
